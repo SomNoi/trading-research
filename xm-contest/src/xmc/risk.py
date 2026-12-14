@@ -45,14 +45,16 @@ def reset_peak(equity: float):
     """Only for a NEW competition/account. Call manually."""
     save({"peak_equity": equity, "day": _today(), "day_stopped": False, "alert": False, "last_equity": equity, "last_dd": 0.0})
 
+MIN_LOT_TOLERANCE = 1.10   # min lot may risk up to 1.10x the 1% budget (spread/rounding; equity just under 1000 would otherwise lock trading out)
+
 def lot_size(equity, entry, sl, contract_size, vol_min, vol_step, vol_max, size_mult=1.0):
-    """Risk-based lot. Returns 0.0 if even min lot risks > 2x the budget."""
-    risk_usd = equity * config.RISK_PCT_PER_TRADE / 100.0 * size_mult
+    """Lot so a stop-out loses <= RISK_PCT_PER_TRADE % of equity (x size_mult after a 12% DD). Floor to volume_step, min vol_min.
+    Returns 0.0 (skip) if even the min lot risks > 1.10x the full 1% budget. At half-size the min lot is still used if allowed (cannot halve below min)."""
+    base = equity * config.RISK_PCT_PER_TRADE / 100.0
     per_lot = abs(entry - sl) * contract_size
     if per_lot <= 0:
         return 0.0
-    raw = risk_usd / per_lot
-    lot = int(raw / vol_step + 1e-9) * vol_step
+    lot = int(base * size_mult / per_lot / vol_step + 1e-9) * vol_step
     if lot < vol_min:
-        lot = vol_min if vol_min * per_lot <= 2 * risk_usd else 0.0
+        lot = vol_min if vol_min * per_lot <= base * MIN_LOT_TOLERANCE else 0.0
     return round(min(lot, vol_max), 8)

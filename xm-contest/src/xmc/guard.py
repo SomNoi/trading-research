@@ -1,4 +1,4 @@
-"""The ONLY path to order_send. Every order: account_info() must be DEMO and server must contain 'Demo' or 'Contest'.
+"""The ONLY path to order_send. Every order: account_info(): login not blocked, trade_mode == DEMO, and exact (login, server) in the local allowlist.
 Also enforces: SL present and on the right side, one position per symbol (no averaging/grid), no size-up after a loss (no martingale), risk stop flags, dry-run default."""
 import os
 from . import config, risk, trade_log
@@ -16,11 +16,12 @@ def check_demo(mt5):
     ai = mt5.account_info()
     if ai is None:
         _refuse("account_info() is None (not logged in)")
+    if config.is_blocked(ai.login):
+        _refuse(f"login {ai.login} is on the REAL-account block list - refusing everything")
     if ai.trade_mode != mt5.ACCOUNT_TRADE_MODE_DEMO:
         _refuse(f"trade_mode={ai.trade_mode} is not DEMO (login {ai.login}) - REAL/CONTEST-not-demo account, refusing")
-    srv = (ai.server or "").lower()
-    if "demo" not in srv and "contest" not in srv and not config.is_allowlisted(ai.login, ai.server):
-        _refuse(f"server '{ai.server}' does not contain Demo/Contest and (login,server) is not in demo_allowlist.json")
+    if not config.is_allowlisted(ai.login, ai.server):
+        _refuse(f"(login {ai.login}, server '{ai.server}') is not in the exact allowlist secrets/allowlist.json")
     return ai
 
 def live_enabled():

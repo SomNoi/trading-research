@@ -34,12 +34,24 @@ def load_demo_secret():
     if not SECRETS.exists():
         return None
     mode = SECRETS.stat().st_mode & 0o777
-    if mode & 0o077:
+    if os.name != "nt" and mode & 0o077:   # under Wine/Windows python the POSIX mode is not visible (shows 666); scripts/check_perms.sh enforces 600 from Linux
         raise PermissionError(f"{SECRETS} must be chmod 600 (is {oct(mode)})")
     return json.loads(SECRETS.read_text())
 
-ALLOWLIST = ROOT / "demo_allowlist.json"   # [{"login": 123, "server": "XMGlobal-MT5 5"}] - ONLY for demo accounts whose server name lacks Demo/Contest.
-                                           # Still requires trade_mode == DEMO. Entries need dr eggbot approval. Ships EMPTY.
+# Exact allowlist, git-ignored, local only: secrets/allowlist.json = [{"login": 123, "server": "Exact Server Name"}]
+# An account is tradable only if trade_mode == DEMO AND (login, server) matches an entry EXACTLY. Missing file = nothing allowed.
+ALLOWLIST = ROOT / "secrets" / "allowlist.json"
+# Hard block: REAL accounts. Stored as sha256 of the login so the public repo does not carry the number; extra numbers may be
+# added in secrets/blocked_logins.json (list of ints). Anything connected to a blocked login is refused, even if allowlisted.
+import hashlib as _h
+BLOCKED_LOGIN_SHA256 = {"b3f39fba8e378a1109c0b1dce5aa6f5d20fedd252b985aa16c33bae3ed660d4f"}
+BLOCKED_FILE = ROOT / "secrets" / "blocked_logins.json"
+
+def is_blocked(login):
+    if _h.sha256(str(int(login)).encode()).hexdigest() in BLOCKED_LOGIN_SHA256:
+        return True
+    return BLOCKED_FILE.exists() and int(login) in [int(x) for x in json.loads(BLOCKED_FILE.read_text())]
+
 def is_allowlisted(login, server):
     if not ALLOWLIST.exists():
         return False
