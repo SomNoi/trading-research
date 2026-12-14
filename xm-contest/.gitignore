@@ -1,0 +1,14 @@
+secrets/
+wine/
+installers/
+state/
+logs/
+trades.csv
+*.exe
+__pycache__/
+*.pyc
+research/*.pdf
+venv/
+wine11/
+wine-bin/
+.pytest_cache/

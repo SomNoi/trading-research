@@ -1,0 +1,5 @@
+{
+  "login": 0,
+  "server": "XMGlobal-MT5 5",
+  "password": "OPTIONAL - omit to use the session already logged in inside the terminal"
+}
