@@ -40,3 +40,10 @@ XMC_LIVE=1 scripts/wpy.sh -m xmc.runner --strategy siw --live   # sends DEMO ord
 2. Decide allowlist entry for the practice account.
 3. Warm-up dry-run on live bars, then approve live-demo.
 4. Daily routine: read state/ALERT.flag + trades.csv + risk_state.json, report to dr eggbot.
+
+## Update 18:10 (ICT)
+- Guard now: login not blocked AND trade_mode==DEMO AND exact (login, server) in secrets/allowlist.json (git-ignored). Real-account login is hard-blocked by sha256 in config.py (+ secrets/blocked_logins.json). 11 tests pass.
+- MT5 Python IPC: works when no modal dialog is open (initialize without password returned -7 "authorization needed" = terminal reachable). With the GUI Login dialog open it times out (-10005).
+- Terminal runs on the visible desktop DISPLAY=:4 (the session's noVNC desktop) with File > Login to Trade Account open: Login 108966080, Server "XMGlobal-MT5 5", Password empty+focused, "Save password" ticked.
+- Runner: scripts/start_supervisor.sh (nohup loop, 60 s) -> watchdog_once.sh relaunches terminal/runner (heartbeat > 180 s stale). Runner is DRY-RUN unless state/GO_LIVE exists (create it only after src/test_trade.py passes: XMC_LIVE=1 wpy.sh src/test_trade.py --yes).
+- No cron on the box: after a box restart run scripts/start_supervisor.sh.
