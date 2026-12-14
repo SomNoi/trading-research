@@ -54,12 +54,13 @@ def test_no_allowlist_file_refuses(tmp_path):
 
 def test_real_login_hard_blocked_even_if_allowlisted(tmp_path):
     _setup(tmp_path)
-    config.ALLOWLIST.write_text(json.dumps([{"login": 317782211, "server": SRV}]))
-    assert _refused(FakeMT5(0, SRV, login=317782211))
-    assert _refused(FakeMT5(2, SRV, login=317782211))
-    assert config.is_blocked(317782211) and not config.is_blocked(108966080)
+    import hashlib; config.BLOCKED_LOGIN_SHA256 = set(config.BLOCKED_LOGIN_SHA256) | {hashlib.sha256(b"777000111").hexdigest()}   # stand-in for the real login, whose number is not stored in the repo
+    config.ALLOWLIST.write_text(json.dumps([{"login": 777000111, "server": SRV}]))
+    assert _refused(FakeMT5(0, SRV, login=777000111))
+    assert _refused(FakeMT5(2, SRV, login=777000111))
+    assert config.is_blocked(777000111) and not config.is_blocked(108966080)
     config.BLOCKED_FILE.write_text("[999]"); assert config.is_blocked(999)
-    try: guard.safe_close(FakeMT5(0, SRV, login=317782211), {}); assert False
+    try: guard.safe_close(FakeMT5(0, SRV, login=777000111), {}); assert False
     except guard.GuardRefusal: pass
 
 def test_guard_requires_sl_and_blocks_averaging(tmp_path):
