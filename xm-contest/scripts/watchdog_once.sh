@@ -8,7 +8,7 @@ scripts/check_perms.sh >/dev/null 2>&1; L=$XMC/logs; mkdir -p $XMC/state
 ts() { date '+%F %T'; }
 if ! pgrep -f 'XM Global MT5.terminal64.exe|XM Global MT5\\terminal64.exe' >/dev/null && ! pgrep -f terminal64.exe >/dev/null; then
   echo "$(ts) terminal down -> start on $DISPLAY" >> $L/watchdog.log
-  (nohup wine "$WINEPREFIX/drive_c/Program Files/XM Global MT5/terminal64.exe" >> $L/terminal_stdout.log 2>&1 &)
+  (setsid -f nohup wine "$WINEPREFIX/drive_c/Program Files/XM Global MT5/terminal64.exe" </dev/null >> $L/terminal_stdout.log 2>&1)
   sleep 25
 fi
 # heartbeat staleness
@@ -18,5 +18,5 @@ if ! pgrep -f 'xmc.runner' >/dev/null || [ $age -gt 180 ]; then
   pkill -f 'xmc.runner' 2>/dev/null; sleep 1
   extra=""; if [ -f $XMC/state/GO_LIVE ]; then extra="--live"; export XMC_LIVE=1; fi
   echo "$(ts) runner down/stale (age=$age) -> start $extra" >> $L/watchdog.log
-  (cd $XMC && PYTHONPATH=$XMC/src nohup wine 'C:\\Python311\\python.exe' -m xmc.runner --strategy siw --loop $extra >> $L/runner.log 2>&1 &)
+  (cd $XMC && PYTHONPATH=$XMC/src setsid -f nohup wine 'C:\\Python311\\python.exe' -m xmc.runner --strategy siw --loop $extra </dev/null >> $L/runner.log 2>&1)
 fi

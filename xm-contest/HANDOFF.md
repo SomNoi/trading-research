@@ -1,4 +1,4 @@
-# XM contest trader - HANDOFF (2026-12-14, Phase 1: install + scaffold + research; NO orders placed)
+# XM contest trader - HANDOFF (2026-12-14; LIVE on demo 169927823, see last section)
 
 DEMO accounts only. Strategies are UNPROVEN (FX-Research R252: every SIW K-tag/side negative IS and OOS, E -0.19..-0.99 USD per 0.01-lot trade; engulfing/classic candles: no edge). Default = dry-run.
 
@@ -47,3 +47,14 @@ XMC_LIVE=1 scripts/wpy.sh -m xmc.runner --strategy siw --live   # sends DEMO ord
 - Terminal runs on the visible desktop DISPLAY=:4 (the session's noVNC desktop) with File > Login to Trade Account open: Login 108966080, Server "XMGlobal-MT5 5", Password empty+focused, "Save password" ticked.
 - Runner: scripts/start_supervisor.sh (nohup loop, 60 s) -> watchdog_once.sh relaunches terminal/runner (heartbeat > 180 s stale). Runner is DRY-RUN unless state/GO_LIVE exists (create it only after src/test_trade.py passes: XMC_LIVE=1 wpy.sh src/test_trade.py --yes).
 - No cron on the box: after a box restart run scripts/start_supervisor.sh.
+
+
+## Update 18:25 (ICT) - LIVE on demo 169927823
+- Account: login 169927823, server "XMGlobal-MT5 2", DEMO (trade_mode 0), USD 1,000, 1:500. Terminal logged in, password saved in the terminal; password file only in secrets/new_demo_password.txt (chmod 600, git-ignored). Allowlist (secrets/allowlist.json) = that exact login+server; real login 317782211 stays hard-blocked. Old demo 108966080 removed.
+- Toolbar "Algo Trading" must be ON in the terminal (else retcode 10027 AutoTrading disabled by client). It was toggled on via the GUI on DISPLAY :4; if the terminal restarts and it is off again, press Ctrl+E in the terminal window.
+- Test trade passed 18:23: BUY 0.01 GOLD @3685.73, SL 3675.73, TP 3705.73, ticket 2408384213, closed @3685.12, P/L -0.61 USD (spread ~0.55). GOLD contract 100 oz -> 0.01 lot = 1 oz, SL $10 = $10 = 1% of $1,000.
+- state/GO_LIVE exists; runner runs SIW v4 (SL 10 / TP 20 / time exit L+2), 0.01 lot, max 1 position, --live + XMC_LIVE=1 (set by watchdog_once.sh when GO_LIVE exists). DD rules in risk.py (12% half size, 15% stop new trades for day + state/ALERT.flag).
+- Supervisor: scripts/start_supervisor.sh (setsid nohup watchdog_loop.sh, 60 s). Logs: logs/watchdog.log, logs/runner.log, state/heartbeat.json (mode LIVE). Trades CSV: trades.csv.
+- After a box reboot: cd /workspace/xm-contest && scripts/start_supervisor.sh (starts terminal+runner), then check Algo Trading is on.
+- No strategy here has a proven edge (R252: SIW negative IS and OOS).
+
