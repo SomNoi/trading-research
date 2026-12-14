@@ -66,7 +66,7 @@ XMC_LIVE=1 scripts/wpy.sh -m xmc.runner --strategy siw --live   # sends DEMO ord
 - TPF_v1 = Trend-Pullback Fade, src/xmc/pbfade.py, runner --strategy tpf (now the default; watchdog uses XMC_STRATEGY, default tpf):
   - BUY if close > EMA252(M5) and bar body <= -0.75*ATR14; SELL if close < EMA252 and body >= +0.75*ATR14 (signal on closed bar, market entry right after close).
   - SL 2*ATR, TP 3*ATR, time exit 60 min after entry (close of L+12). Session: entry bar Mon-Fri server hour 10-21 (~15:00-03:00 ICT in winter).
-  - Unchanged guards: exact allowlist + DEMO before each order, 317782211 hard block, 0.01 lot via risk.lot_size (signals with SL > ~$11 are skipped as too risky for 1%), SL on every order, max 1 position, no martingale/grid/averaging, 12% half / 15% day stop.
+  - Unchanged guards: exact allowlist + DEMO before each order, real-login hard block, 0.01 lot via risk.lot_size (signals with SL > ~$11 are skipped as too risky for 1%), SL on every order, max 1 position, no martingale/grid/averaging, 12% half / 15% day stop.
 - Tests: 16 pass (tests/test_tpf.py adds rule + live-window/full-history parity checks).
 - data/ (exported history, git-ignored): src/export_history.py re-dumps it read-only from the terminal.
 - To go back to SIW: XMC_STRATEGY=siw in the watchdog env, or edit scripts/watchdog_once.sh, then pkill -f xmc.runner.
