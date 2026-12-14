@@ -18,5 +18,5 @@ if ! pgrep -f 'xmc.runner' >/dev/null || [ $age -gt 180 ]; then
   pkill -f 'xmc.runner' 2>/dev/null; sleep 1
   extra=""; if [ -f $XMC/state/GO_LIVE ]; then extra="--live"; export XMC_LIVE=1; fi
   echo "$(ts) runner down/stale (age=$age) -> start $extra" >> $L/watchdog.log
-  (cd $XMC && PYTHONPATH=$XMC/src setsid -f nohup wine 'C:\\Python311\\python.exe' -m xmc.runner --strategy siw --loop $extra </dev/null >> $L/runner.log 2>&1)
+  (cd $XMC && PYTHONPATH=$XMC/src setsid -f nohup wine 'C:\\Python311\\python.exe' -m xmc.runner --strategy ${XMC_STRATEGY:-tpf} --loop $extra </dev/null >> $L/runner.log 2>&1)
 fi

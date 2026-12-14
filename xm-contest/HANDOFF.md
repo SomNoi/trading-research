@@ -1,4 +1,4 @@
-# XM contest trader - HANDOFF (2026-12-14; LIVE on demo 169927823, see last section)
+# XM contest trader - HANDOFF (2026-12-15; LIVE on demo 169927823 with TPF_v1, see last section)
 
 DEMO accounts only. Strategies are UNPROVEN (FX-Research R252: every SIW K-tag/side negative IS and OOS, E -0.19..-0.99 USD per 0.01-lot trade; engulfing/classic candles: no edge). Default = dry-run.
 
@@ -58,3 +58,15 @@ XMC_LIVE=1 scripts/wpy.sh -m xmc.runner --strategy siw --live   # sends DEMO ord
 - After a box reboot: cd /workspace/xm-contest && scripts/start_supervisor.sh (starts terminal+runner), then check Algo Trading is on.
 - No strategy here has a proven edge (R252: SIW negative IS and OOS).
 
+
+
+## Update 2026-12-15 02:30 (ICT) - strategy switched: SIW OFF, TPF_v1 ON
+- Owner order via dr eggbot: stop SIW v4, own technique, >= ~1 trade/hour in active hours, plausible edge after spread.
+- Backtest: research/bt2/REPORT.md (98 variants, XM GOLD M5 2026-04-01..12-14, cost $0.65/trade at 0.01). **Nothing passed the bar.** TPF_v1 picked under the fallback (best IS, OOS net > 0); OOS t < 1 = statistically no edge; ~0.4-0.6 trades per active hour, not 1.
+- TPF_v1 = Trend-Pullback Fade, src/xmc/pbfade.py, runner --strategy tpf (now the default; watchdog uses XMC_STRATEGY, default tpf):
+  - BUY if close > EMA252(M5) and bar body <= -0.75*ATR14; SELL if close < EMA252 and body >= +0.75*ATR14 (signal on closed bar, market entry right after close).
+  - SL 2*ATR, TP 3*ATR, time exit 60 min after entry (close of L+12). Session: entry bar Mon-Fri server hour 10-21 (~15:00-03:00 ICT in winter).
+  - Unchanged guards: exact allowlist + DEMO before each order, 317782211 hard block, 0.01 lot via risk.lot_size (signals with SL > ~$11 are skipped as too risky for 1%), SL on every order, max 1 position, no martingale/grid/averaging, 12% half / 15% day stop.
+- Tests: 16 pass (tests/test_tpf.py adds rule + live-window/full-history parity checks).
+- data/ (exported history, git-ignored): src/export_history.py re-dumps it read-only from the terminal.
+- To go back to SIW: XMC_STRATEGY=siw in the watchdog env, or edit scripts/watchdog_once.sh, then pkill -f xmc.runner.

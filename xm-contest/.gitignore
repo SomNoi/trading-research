@@ -12,3 +12,4 @@ venv/
 wine11/
 wine-bin/
 .pytest_cache/
+data/

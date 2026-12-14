@@ -2,7 +2,7 @@
 Per pass: connect/attach -> guard (blocked login / DEMO / exact allowlist) -> risk update -> time-exit -> new-bar signal -> size -> guard.safe_order_send.
 Heartbeat in state/heartbeat.json for the watchdog. Max 1 open position (guard enforces)."""
 import argparse, json, time, datetime as dt, traceback
-from . import config, broker, guard, risk, strategies, trade_log
+from . import config, broker, guard, risk, strategies, trade_log, pbfade
 
 HEARTBEAT = config.STATE_DIR / "heartbeat.json"
 OPEN_STATE = config.STATE_DIR / "open_tickets.json"
@@ -37,9 +37,9 @@ def run_once(mt5, strat_name, dry_run):
     now = broker.server_now(mt5, sym)
     if not dry_run and guard.live_enabled():
         track_closes(mt5, sym)
-    # 1) time exit (close of L+2 == entry + ~10 min == L open + 15 min). Position opened at ~L+5min -> exit at +10min after entry.
+    # 1) time exit: strategies.hold_seconds (SIW: close of L+2 = entry+10 min; TPF: close of L+12 = entry+60 min)
     for p in (mt5.positions_get(symbol=sym) or []):
-        if p.magic == config.MAGIC and now - p.time >= (config.TIME_EXIT_MIN - 5) * 60 - 3:
+        if p.magic == config.MAGIC and now - p.time >= strategies.hold_seconds(strat_name) - 3:
             is_buy = p.type == mt5.POSITION_TYPE_BUY
             tk = mt5.symbol_info_tick(sym)
             req = dict(action=mt5.TRADE_ACTION_DEAL, symbol=sym, volume=p.volume, type=mt5.ORDER_TYPE_SELL if is_buy else mt5.ORDER_TYPE_BUY,
@@ -51,7 +51,7 @@ def run_once(mt5, strat_name, dry_run):
                 res = guard.safe_close(mt5, req)
                 trade_log.log_trade(mode="LIVE_DEMO", status=f"TIME_EXIT_{getattr(res,'retcode','')}", ticket=p.ticket, symbol=sym)
     # 2) signal on the last closed bar, only within 30 s of its close (entry ~ open of L+1)
-    bars = broker.closed_bars(mt5, sym)
+    bars = broker.closed_bars(mt5, sym, n=strategies.bars_needed(strat_name))
     if now - (bars[-1]["t"] + 300) > 30:
         return {"action": "none", "why": "waiting for next bar"}
     sig = strategies.STRATEGIES[strat_name](bars)
@@ -64,8 +64,9 @@ def run_once(mt5, strat_name, dry_run):
     tk = mt5.symbol_info_tick(sym)
     buy = sig["side"] == "BUY"
     price = tk.ask if buy else tk.bid
-    sl = price - config.SL_USD if buy else price + config.SL_USD
-    tp = price + config.TP_USD if buy else price - config.TP_USD
+    sl_d = sig.get("sl_dist", config.SL_USD); tp_d = sig.get("tp_dist", config.TP_USD)   # TPF: ATR-based; SIW: fixed $10/$20
+    sl = price - sl_d if buy else price + sl_d
+    tp = price + tp_d if buy else price - tp_d
     if config.EXIT_MODE == "v7" and sig.get("struct_sl"):
         d = abs(price - sig["struct_sl"])
         if d > config.V7_CAP_USD or d <= 0.01:
@@ -83,7 +84,7 @@ def run_once(mt5, strat_name, dry_run):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--strategy", choices=list(strategies.STRATEGIES), default="siw")
+    ap.add_argument("--strategy", choices=list(strategies.STRATEGIES), default="tpf")
     ap.add_argument("--live", action="store_true", help="send orders to the DEMO account (also needs XMC_LIVE=1)")
     ap.add_argument("--loop", action="store_true")
     ap.add_argument("--interval", type=float, default=5.0)
@@ -95,7 +96,7 @@ def main(argv=None):
             if not connected:
                 broker.connect(mt5); connected = True
             out = run_once(mt5, a.strategy, dry_run=not a.live)
-            beat(status="ok", mode="LIVE" if (a.live and guard.live_enabled()) else "DRY", last=out)
+            beat(status="ok", mode="LIVE" if (a.live and guard.live_enabled()) else "DRY", strategy=a.strategy, last=out)
             if out.get("action") == "order" or out.get("why", "").startswith(("min lot", "v7")):
                 print(dt.datetime.now().isoformat(timespec="seconds"), out, flush=True)
         except guard.GuardRefusal as e:

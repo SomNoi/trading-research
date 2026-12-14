@@ -82,4 +82,12 @@ def engulf_latest(bars: List[dict]) -> Optional[Dict]:
         return {"strategy": "ENGULF_trend", "side": "SELL", "kind": "ENG", "k_tag": "", "L_open_t": L["t"]}
     return None
 
-STRATEGIES = {"siw": siw_latest, "engulf": engulf_latest}
+from . import pbfade, config as _cfg
+STRATEGIES = {"tpf": pbfade.latest, "siw": siw_latest, "engulf": engulf_latest}   # tpf = default since 2026-12-15 (owner: SIW off)
+
+def hold_seconds(name):
+    """Time exit after entry, per strategy."""
+    return pbfade.HOLD_S if name == "tpf" else (_cfg.TIME_EXIT_MIN - 5) * 60
+
+def bars_needed(name):
+    return 1000 if name == "tpf" else 120
