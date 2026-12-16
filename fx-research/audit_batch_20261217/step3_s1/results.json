@@ -1,0 +1,318 @@
+{
+ "data": "Dukascopy M1 bid/ask XAUUSD+EURUSD+GBPUSD+USDJPY (SUBSTITUTE, not IC); execution on XAUUSD M1 mid bars (PREREG deviation)",
+ "dev": [
+  "2024-01-01",
+  "2026-10-09 (last local bar)"
+ ],
+ "coverage": 0.9937,
+ "skip_reasons": {
+  "no_consensus": 16988,
+  "weak_consensus": 9764,
+  "gold_move": 6944,
+  "ok": 3351,
+  "missing_minutes": 235,
+  "no_entry_bar": 2
+ },
+ "weeks": 145,
+ "signals_by_side": {
+  "BUY": 1619,
+  "SELL": 1732
+ },
+ "ledgers": {
+  "gross": {
+   "stats": {
+    "n": 3351,
+    "win": 45.7,
+    "PF": 1.027,
+    "E": 0.039,
+    "t": 0.52,
+    "total": 131.1,
+    "maxDD": 284.5,
+    "maxCL": 16,
+    "E_R": 0.0184,
+    "maxDD_pct1": 52.9
+   },
+   "bound": {
+    "mean": 0.9043,
+    "lower": -3.737,
+    "upper": 6.224
+   }
+  },
+  "base": {
+   "stats": {
+    "n": 3351,
+    "win": 42.0,
+    "PF": 0.867,
+    "E": -0.211,
+    "t": -2.78,
+    "total": -706.6,
+    "maxDD": 728.9,
+    "maxCL": 16,
+    "E_R": -0.0772,
+    "maxDD_pct1": 268.6
+   },
+   "bound": {
+    "mean": -4.8733,
+    "lower": -9.5493,
+    "upper": 0.4508
+   }
+  },
+  "stress": {
+   "stats": {
+    "n": 3351,
+    "win": 36.4,
+    "PF": 0.667,
+    "E": -0.611,
+    "t": -8.07,
+    "total": -2047.0,
+    "maxDD": 2059.7,
+    "maxCL": 16,
+    "E_R": -0.2302,
+    "maxDD_pct1": 776.9
+   },
+   "bound": {
+    "mean": -14.1174,
+    "lower": -18.9366,
+    "upper": -8.7301
+   }
+  },
+  "execu": {
+   "stats": {
+    "n": 3351,
+    "win": 36.3,
+    "PF": 0.63,
+    "E": -0.699,
+    "t": -9.21,
+    "total": -2343.2,
+    "maxDD": 2354.6,
+    "maxCL": 16,
+    "E_R": -0.2416,
+    "maxDD_pct1": 815.3
+   },
+   "bound": {
+    "mean": -16.1602,
+    "lower": -21.2413,
+    "upper": -10.7973
+   }
+  }
+ },
+ "control_cont": {
+  "n": 3351,
+  "win": 40.6,
+  "PF": 0.809,
+  "E": -0.31,
+  "t": -4.16,
+  "total": -1039.5,
+  "maxDD": 1078.1,
+  "maxCL": 13,
+  "E_R": -0.1059,
+  "maxDD_pct1": 362.0
+ },
+ "incremental_vs_cont": {
+  "mean": 2.2959,
+  "lower": -2.7778,
+  "upper": 7.9446
+ },
+ "active_weeks": 145,
+ "per_year": {
+  "2024": {
+   "n": 1046,
+   "win": 41.7,
+   "PF": 0.86,
+   "E": -0.125,
+   "t": -1.81,
+   "total": -130.3,
+   "maxDD": 143.8,
+   "maxCL": 10,
+   "E_R": -0.0793,
+   "maxDD_pct1": 88.3
+  },
+  "2025": {
+   "n": 1295,
+   "win": 41.7,
+   "PF": 0.791,
+   "E": -0.297,
+   "t": -3.25,
+   "total": -384.3,
+   "maxDD": 386.0,
+   "maxCL": 16,
+   "E_R": -0.1005,
+   "maxDD_pct1": 130.7
+  },
+  "2026": {
+   "n": 1010,
+   "win": 42.6,
+   "PF": 0.925,
+   "E": -0.19,
+   "t": -0.9,
+   "total": -192.1,
+   "maxDD": 431.3,
+   "maxCL": 13,
+   "E_R": -0.0452,
+   "maxDD_pct1": 81.6
+  }
+ },
+ "per_adx": {
+  "mid": {
+   "n": 676,
+   "win": 42.2,
+   "PF": 0.774,
+   "E": -0.376,
+   "t": -2.38,
+   "total": -254.3,
+   "maxDD": 256.4,
+   "maxCL": 10,
+   "E_R": -0.1076,
+   "maxDD_pct1": 74.7
+  },
+  "range": {
+   "n": 1050,
+   "win": 41.7,
+   "PF": 0.808,
+   "E": -0.297,
+   "t": -2.41,
+   "total": -311.9,
+   "maxDD": 326.5,
+   "maxCL": 12,
+   "E_R": -0.0999,
+   "maxDD_pct1": 109.3
+  },
+  "trend": {
+   "n": 1625,
+   "win": 42.0,
+   "PF": 0.945,
+   "E": -0.086,
+   "t": -0.74,
+   "total": -140.4,
+   "maxDD": 336.0,
+   "maxCL": 15,
+   "E_R": -0.05,
+   "maxDD_pct1": 107.9
+  }
+ },
+ "per_vol": {
+  "highvol": {
+   "n": 1284,
+   "win": 40.7,
+   "PF": 0.909,
+   "E": -0.167,
+   "t": -1.15,
+   "total": -213.8,
+   "maxDD": 454.1,
+   "maxCL": 16,
+   "E_R": -0.0813,
+   "maxDD_pct1": 128.6
+  },
+  "normal": {
+   "n": 2067,
+   "win": 42.7,
+   "PF": 0.835,
+   "E": -0.238,
+   "t": -2.85,
+   "total": -492.8,
+   "maxDD": 516.7,
+   "maxCL": 13,
+   "E_R": -0.0747,
+   "maxDD_pct1": 165.5
+  }
+ },
+ "per_side": {
+  "SELL": {
+   "n": 1732,
+   "win": 41.7,
+   "PF": 0.862,
+   "E": -0.22,
+   "t": -2.07,
+   "total": -380.9,
+   "maxDD": 390.7,
+   "maxCL": 12,
+   "E_R": -0.0712,
+   "maxDD_pct1": 128.3
+  },
+  "BUY": {
+   "n": 1619,
+   "win": 42.2,
+   "PF": 0.873,
+   "E": -0.201,
+   "t": -1.87,
+   "total": -325.8,
+   "maxDD": 361.9,
+   "maxCL": 12,
+   "E_R": -0.0837,
+   "maxDD_pct1": 143.2
+  }
+ },
+ "trading_days": 717,
+ "trades_per_day": 4.674,
+ "IS_2024": {
+  "n": 1046,
+  "win": 41.7,
+  "PF": 0.86,
+  "E": -0.125,
+  "t": -1.81,
+  "total": -130.3,
+  "maxDD": 143.8,
+  "maxCL": 10,
+  "E_R": -0.0793,
+  "maxDD_pct1": 88.3
+ },
+ "WF_OOS_2025_2026": {
+  "n": 2305,
+  "win": 42.1,
+  "PF": 0.869,
+  "E": -0.25,
+  "t": -2.37,
+  "total": -576.4,
+  "maxDD": 595.6,
+  "maxCL": 16,
+  "E_R": -0.0763,
+  "maxDD_pct1": 182.6
+ },
+ "exit_kinds": {
+  "TIME": 2262,
+  "SL": 1089
+ },
+ "random": {
+  "draws": 500,
+  "E_base": -0.2317,
+  "bs": {
+   "weeks": 145,
+   "reps": 2000,
+   "E": -0.2109,
+   "E_ci95": [
+    -0.367,
+    -0.0227
+   ],
+   "PF_ci95": [
+    0.771,
+    0.986
+   ],
+   "p_vs_zero": 0.984,
+   "E_base": -0.2317,
+   "diff": 0.0208,
+   "diff_ci95": [
+    -0.1408,
+    0.2145
+   ],
+   "p_vs_base": 0.403
+  }
+ },
+ "engine_bs_base": {
+  "weeks": 145,
+  "reps": 2000,
+  "E": -0.2109,
+  "E_ci95": [
+   -0.367,
+   -0.0227
+  ],
+  "PF_ci95": [
+   0.771,
+   0.986
+  ],
+  "p_vs_zero": 0.984
+ },
+ "N_TRIALS": 7000,
+ "Z_BONF": 4.339,
+ "verdict": "INSUFFICIENT",
+ "clean_incidents_file": false
+}
