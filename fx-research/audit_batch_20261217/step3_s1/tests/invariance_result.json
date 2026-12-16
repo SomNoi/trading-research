@@ -1,0 +1,48 @@
+{
+ "cuts": [
+  {
+   "cut": "2024-03-05 13:07:00+00:00",
+   "decisions": 5797,
+   "signals": 329,
+   "num_equal": true,
+   "cat_equal": true
+  },
+  {
+   "cut": "2025-06-18 07:31:00+00:00",
+   "decisions": 23247,
+   "signals": 1737,
+   "num_equal": true,
+   "cat_equal": true
+  },
+  {
+   "cut": "2026-09-30 19:46:00+00:00",
+   "decisions": 40716,
+   "signals": 3466,
+   "num_equal": true,
+   "cat_equal": true
+  },
+  {
+   "cut": "2026-09-01 05:39:00+00:00",
+   "decisions": 39572,
+   "signals": 3349,
+   "num_equal": true,
+   "cat_equal": true
+  },
+  {
+   "cut": "2026-01-08 19:00:00+00:00",
+   "decisions": 30884,
+   "signals": 2515,
+   "num_equal": true,
+   "cat_equal": true
+  },
+  {
+   "cut": "2026-02-20 15:43:00+00:00",
+   "decisions": 32483,
+   "signals": 2662,
+   "num_equal": true,
+   "cat_equal": true
+  }
+ ],
+ "future_perturbation_equal": true,
+ "pass": true
+}
