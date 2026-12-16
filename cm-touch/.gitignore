@@ -1,0 +1,9 @@
+.env
+.env.*
+.venv/
+logs/
+state.json
+state.json.tmp
+alerts.jsonl
+*.pid
+__pycache__/
