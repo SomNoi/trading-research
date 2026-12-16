@@ -1,8 +1,8 @@
 {
- "N_TRIALS": 6652,
+ "N_TRIALS": 6994,
  "V_SR": 0.018577849648022556,
  "V_SR_POOLED": 0.00483365454487434,
- "Z_BONF": 4.328,
+ "Z_BONF": 4.339,
  "note_20261031": "+440 run B (fx_run_B_6040) +360 run A (exec_run_A_7030), bumped together by run B | R30 CCI20 extreme +16 -> 3218",
  "note_m5_motif5_novel_20261031": "+105 exploratory (freq filter amend to 0.10\u20132.0/day); primary prereg had 0 motifs at 0.5\u20132/day",
  "note_xau_h1_m5_structure_20261031": "+16 prereg (BOS/CHoCH \u00d7 ENGULF/microBOS \u00d7 E1/E2 \u00d7 session)",
@@ -240,5 +240,9 @@
  "note_R246b_20261102": "+64 R246b SL/TP sweep (PIN/DOJI k2 \u00d7 8 SL \u00d7 4 TP); part1/2 descriptive uncounted \u2192 6614",
  "note_R247_20261103": "+16 R247 xau_m5_ma_pb_pa (4 EMA pairs \u00d7 4 exits); baselines uncounted \u2192 6630",
  "note_R248_20261103": "+12 R248 step3 one-bar checklist (CORE/+Asia/+pstar \u00d7 4 exits); all OOS n<30 \u2192 6642",
- "note_R249": "+10 descriptive pullback-length (2 dir x 5 len)"
+ "note_R249": "+10 descriptive pullback-length (2 dir x 5 len)",
+ "note_R249_20261104": "+4 R249 SIW v2+Exit v4 on IC (side\u00d7dedupe1/3); pattern/session/hour descriptive \u2192 6646",
+ "note_R250_20261104": "+12 R250 SIW v2 Nov3 top-3 template match (2 tiers x 3 caps union + 2 tiers x 3 templates) -> 6658",
+ "note_R251_20261104": "+12 R251 SIW v2 fresh-extreme filter (SET_K5/SET_K6/LONLY_K5 x side x dedupe1/3), 0 pass -> 6670",
+ "note_R253_20261216": "+324 R253 CM trend-colour pullback (SMA30 colour touch; arm 4 x touch 3 x SL 3 x TP 3 x T 3), Duka mid 2019-2026 WF yearly + 12mo holdout + IC check; 0 pass, NO EDGE -> 6994"
 }
