@@ -1,0 +1,42 @@
+{
+ "elapsed": 308,
+ "files_ok": 3,
+ "n429": 0,
+ "errors": 3,
+ "files_tried": 3,
+ "log": [
+  [
+   "AUUSD/2024/00/02/07h_ticks.bi5",
+   200,
+   13.76,
+   6136
+  ],
+  [
+   "AUUSD/2024/00/02/08h_ticks.bi5",
+   503,
+   0.51
+  ],
+  [
+   "AUUSD/2024/00/02/08h_ticks.bi5",
+   "The read operation timed out",
+   30.46
+  ],
+  [
+   "AUUSD/2024/00/02/08h_ticks.bi5",
+   "<urlopen error [SSL: UNEXPECTED_EOF_WHIL",
+   8.01
+  ],
+  [
+   "AUUSD/2024/00/02/08h_ticks.bi5",
+   200,
+   14.81,
+   6782
+  ],
+  [
+   "AUUSD/2024/00/02/09h_ticks.bi5",
+   200,
+   24.52,
+   5611
+  ]
+ ]
+}
