@@ -1,5 +1,5 @@
 {
- "N_TRIALS": 6996,
+ "N_TRIALS": 6998,
  "V_SR": 0.018577849648022556,
  "V_SR_POOLED": 0.00483365454487434,
  "Z_BONF": 4.339,
@@ -245,5 +245,6 @@
  "note_R250_20261104": "+12 R250 SIW v2 Nov3 top-3 template match (2 tiers x 3 caps union + 2 tiers x 3 templates) -> 6658",
  "note_R251_20261104": "+12 R251 SIW v2 fresh-extreme filter (SET_K5/SET_K6/LONLY_K5 x side x dedupe1/3), 0 pass -> 6670",
  "note_R253_20261216": "+324 R253 CM trend-colour pullback (SMA30 colour touch; arm 4 x touch 3 x SL 3 x TP 3 x T 3), Duka mid 2019-2026 WF yearly + 12mo holdout + IC check; 0 pass, NO EDGE -> 6994",
- "note_audit_step1_r94_20261217": "+2 Audit batch step1 R94 PDH/PWH breakout exact replication on IC BID (counted cells: UNION PDH-or-PWH, PDH-only; MonTue H24 SL3.5 TP5.25); matched random descriptive; NO EDGE -> 6996"
+ "note_audit_step1_r94_20261217": "+2 Audit batch step1 R94 PDH/PWH breakout exact replication on IC BID (counted cells: UNION PDH-or-PWH, PDH-only; MonTue H24 SL3.5 TP5.25); matched random descriptive; NO EDGE -> 6996",
+ "note_audit_step2_r247_20261217": "+2 Audit batch step2 R247 engulfing-only retest on IC BID (counted cells: A base 6-bar exit, B failed-follow-through exit on identical entries; EMA9/21); controls descriptive; NO EDGE -> 6998"
 }
