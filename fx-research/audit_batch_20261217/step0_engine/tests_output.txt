@@ -1,0 +1,35 @@
+PASS lookahead[IC BID XAUUSD M5 2025-05-14..2026-10-09] siw6_fixed: 10/10 cuts unchanged
+PASS lookahead[IC BID XAUUSD M5 2025-05-14..2026-10-09] siw2: 10/10 cuts unchanged
+PASS lookahead[IC BID XAUUSD M5 2025-05-14..2026-10-09] cm_touches: 10/10 cuts unchanged
+PASS lookahead[IC BID XAUUSD M5 2025-05-14..2026-10-09] engine_siw_trades: 10/10 cuts unchanged
+PASS lookahead[IC BID XAUUSD M5 2025-05-14..2026-10-09] engine_cm_trades: 10/10 cuts unchanged
+PASS lookahead[IC BID XAUUSD M5 2025-05-14..2026-10-09] fixed SIW unchanged at targeted pair boundaries | changed 0/15
+PASS lookahead[IC BID XAUUSD M5 2025-05-14..2026-10-09] OLD keep-later dedupe detected as lookahead (expected) | random cuts changed 0/10; targeted boundary cuts changed 15/15
+FAIL lookahead[Dukascopy-like XAUUSD M5 last 120000 bars to 2026-10-09] siw6_fixed: 8/10 cuts unchanged
+PASS lookahead[Dukascopy-like XAUUSD M5 last 120000 bars to 2026-10-09] siw2: 10/10 cuts unchanged
+PASS lookahead[Dukascopy-like XAUUSD M5 last 120000 bars to 2026-10-09] cm_touches: 10/10 cuts unchanged
+PASS lookahead[Dukascopy-like XAUUSD M5 last 120000 bars to 2026-10-09] engine_siw_trades: 10/10 cuts unchanged
+PASS lookahead[Dukascopy-like XAUUSD M5 last 120000 bars to 2026-10-09] engine_cm_trades: 10/10 cuts unchanged
+PASS lookahead[Dukascopy-like XAUUSD M5 last 120000 bars to 2026-10-09] fixed SIW unchanged at targeted pair boundaries | changed 0/15
+PASS lookahead[Dukascopy-like XAUUSD M5 last 120000 bars to 2026-10-09] OLD keep-later dedupe detected as lookahead (expected) | random cuts changed 2/10; targeted boundary cuts changed 15/15
+PASS purge: max_hold=24 keeps i<96 only | [90, 91, 92, 93, 94, 95]
+PASS purge: max_hold=2 keeps i<118
+PASS purge: first_bar_at_or_after finds cutoff bar | ci=12
+PASS purge: window ending exactly on cutoff bar is dropped
+PASS one_position: signal at exit-bar close allowed, earlier blocked | [True, False, True, True, True, True]
+PASS one_position: hand case 2 | [True, False, False, True, False]
+PASS one_position: no two kept trades overlap
+PASS one_position: prefix-invariant (causal)
+PASS exec: SL first when SL and TP in same bar
+PASS exec: gap through SL fills at bar open | -5.0
+PASS exec: legacy no-gap fills at threshold
+PASS exec: time exit at close of L+2, short
+PASS bootstrap: null mean -> p vs zero not extreme | {'weeks': 36, 'reps': 500, 'E': -0.028, 'E_ci95': [-0.0736, 0.0134], 'PF_ci95': [0.831, 1.034], 'p_vs_zero': 0.9}
+PASS bootstrap: strong positive mean -> p vs zero ~0 | 0.0
+SUMMARY: 27/28 passed
+
+NOTE on the single FAIL (Dukascopy-like, siw6_fixed, 8/10): test-margin artifact, not lookahead.
+Non-live detect() never evaluates the last bar of its input (the loop stops at len-1 because entry needs bar L+1).
+At the 2 failing cuts the full-data run has a signal exactly ON the cut bar, which the truncated run cannot list.
+Re-check comparing signals with i <= cut-1 (dbg5): all 10/10 cuts identical. The targeted boundary checks use live=True and pass.
+The test file still compares siw6 signals with i <= cut; change that margin to cut-1 before the next run.

@@ -1,0 +1,14 @@
+Post-2026-10-10 data availability check, 2026-12-17 ~04:58 ICT. No backtest run on any of it.
+ON BOX:
+- IC Markets MT5 BID XAUUSD M5 ends at label 2026-10-09T17:55Z (server 2026-10-09 20:55). No IC data after 2026-10-10.
+- Dukascopy XAUUSD M1 .bi5: data/dukascopy/XAUUSD_20261014_M1.bi5, XAUUSD_20261015_M1.bi5 (2026-10-14/15).
+- Dukascopy BID XAUUSD M5 CSV: siw_v2_20261104/duka_xau_m5_bid.csv 1999 bars 2026-10-23 13:50 -> 2026-11-03 20:35 UTC;
+  duka_xau_m5_bid_refreshed.csv 2076 bars 2026-10-23 13:50 -> 2026-11-04 04:00 UTC.
+- No other XAUUSD/EURUSD csv/parquet/bi5 modified after 2026-11-05 found on the box.
+FREE DUKASCOPY DATAFEED (https://datafeed.dukascopy.com/datafeed/, month is 0-indexed):
+- XAUUSD 2026/09/12 = 2026-10-12: M1 BID candles HTTP 200; hourly ticks 00h HTTP 200.
+- XAUUSD 2026/11/15 = 2026-12-15: M1 BID candles HTTP 200 (after intermittent 503/timeouts).
+- Earlier probes today: 2026-11-02, 2026-11-11, 2026-11-12, 2026-12-01 HTTP 200.
+- freeserv chart feed returned XAU/USD M5 BID bars up to 2026-12-16 20:10 UTC.
+Conclusion: Dukascopy post-2026-10-10 data (2026-10-11 .. 2026-12-16) is fetchable free; IC post-2026-10-10 is not on the box.
+These dates are the candidate genuinely unseen confirmation set, untouched in this step.
